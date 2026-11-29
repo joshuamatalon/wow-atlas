@@ -23,5 +23,10 @@
   "d": "dalaran",
   "name": "City of Dalaran",
   "short": "Dalaran"
+ },
+ {
+  "d": "gnomeregan",
+  "name": "Gnomeregan",
+  "short": "Gnomer"
  }
 ]
