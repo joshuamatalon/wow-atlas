@@ -1026,10 +1026,11 @@
    "slot": "Legs",
    "from": "mekgineer-thermaplugg",
    "where": "pick it as the reward of The Grand Betrayal",
-   "odds": "Sure"
+   "odds": "Sure",
+   "label": "Quest reward"
   }
  ],
- "needTitle": "Roll need",
+ "needTitle": "Gear for you",
  "needNote": "No drop in here beats what you wear, so roll greed on all of it. One quest reward is better than your legs.",
  "kinds": {
   "kill": "Kill first",
