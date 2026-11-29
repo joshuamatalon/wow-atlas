@@ -176,3 +176,34 @@ These items stay open for Shadowfang Keep.
   `Ashcrombe's Unlock` spell row. Nothing in the Forever data confirms them.
 - Arugal's shoulder spikes lack the green glow that Wowhead draws. No creature holds a weapon, as in the Deadmines.
 - The boss order is ForeverDB's list for dungeon 33, with the rare Deathsworn Captain placed after Odo by judgement.
+
+## Gnomeregan: the rows layout (2026-11-28)
+Live at https://joshuamatalon.github.io/wow-atlas/?d=gnomeregan, built in `work/gno` with assets in `gno/`. He asked
+for a bestiary like Dalaran's that is easier to parse at a glance. `work/gno/ledger.md` names the source of every fact.
+
+A data file with `"layout": "rows"` draws through `buildRows` in `app/main.js`. The older dungeons are unchanged.
+- Each enemy is one row: portrait, name, skulls, and one order with a coloured word in front of it (`doKind`, `do`,
+  and the `kinds` table for the words). An enemy with no order shows its `plain` line in grey.
+- Each section opens with its pulls (`groups[].pulls`, label and `[slug, count]` pairs), drawn as small portraits in
+  kill order. The strip scrolls sideways on a phone.
+- A need row may carry `odds`, drawn as a pill. `needNote` is the line under the need rows.
+- The card shows the order in a box above the skull reason.
+
+Pulls come from the CMaNGOS Classic creature table, a better source than the guide text Dalaran used:
+`python -I tools/classic_spawns.py work/dl/cmangos/classicdb.sql.gz MAP OUT.json` groups a map's spawns by distance,
+and `tools/spawn_areas.py` prints where each family sits. It works for any dungeon that Forever kept from Classic.
+
+`opt_creature.mjs` gained `--restfrom=CLIP`. wow.export writes the trogg's constant bone_Main turn into the Walk clip
+only, so the trogg lay on its back in every other clip. The flag copies one-key tracks of CLIP into the rest pose.
+`tools/glb_anims.py` lists clips and root turns.
+
+Rebuild: `gno_prep.py FDB_90.json`, `wh_npcs.py`, `wh_abilities.py`, `creature_jobs.py gno`, `sh tools/export_all.sh gno`,
+`sh tools/opt_all.sh gno`, `python -I tools/make_gnomeregan.py`, then build, thumbs, compare, check and publish.
+
+These items stay open for Gnomeregan.
+- Pulls are Classic positions, not seen in Forever. After his first run read Scribe `fights` and correct `GROUPS`.
+- Every skull but the Mobile Alert System's is judgement. The Alarm-a-bomb's role is recall (see the ledger).
+- The Irradiated Horror and Viscous Fallout lack the splash at their base, as in Blackfathom.
+- Ember has a model and no card. The Dark Iron Land Mine has neither.
+- Dalaran, Shadowfang and Blackfathom still use the tile layout. He ran Dalaran on 2026-11-28, so Scribe now holds
+  its real packs, and that correction is owed.

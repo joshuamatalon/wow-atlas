@@ -1,0 +1,10 @@
+*|--drop=EyeGlowB1
+caverndeep-burrower|--restfrom=Walk
+caverndeep-reaver|--restfrom=Walk
+caverndeep-ambusher|--restfrom=Walk
+irradiated-pillager|--restfrom=Walk
+grubbis|--restfrom=Walk
+irradiated-horror|--restfrom=Walk --cutout=waterelementalgreenskin
+viscous-fallout|--restfrom=Walk --cutout=waterelementalgreenskin
+mobile-alert-system|--dropmat=gnomealertbotskin_alpha
+alarm-a-bomb-2600|--dropmat=gnomealertbotskin_alpha

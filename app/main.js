@@ -430,9 +430,11 @@ function buildBestiary() {
   if ((D.needs || []).length) {
     add('gsec needhead', D.needTitle || 'Roll need');
     const box = document.createElement('div'); box.className = 'needs';
-    box.innerHTML = D.needs.map((n) => `<button class="need" ${n.from ? `data-beast="${n.from}"` : 'disabled'}><img alt="" src="icons/${n.icon}.png"><div><b>${esc(n.name)}</b><span>${esc(n.slot)} · ${esc(n.where)}</span></div></button>`).join('');
+    box.innerHTML = D.needs.map((n) => `<button class="need" ${n.from ? `data-beast="${n.from}"` : 'disabled'}><img alt="" src="icons/${n.icon}.png"><div><b>${esc(n.name)}</b><span>${esc(n.slot)} · ${esc(n.where)}</span></div>${n.odds ? `<em>${esc(n.odds)}</em>` : ''}</button>`).join('');
     grid.appendChild(box);
   }
+  if (D.needNote) add('gnote', D.needNote);
+  if (D.layout === 'rows') return buildRows(grid, add);
   // most skulls first inside a section; the sort is stable, so the data file's order holds inside a tier, and bosses close a section
   const bySkull = (list) => list.slice().sort((a, b) => (a.boss - b.boss) || ((b.skull || 0) - (a.skull || 0)));
   let secs;
@@ -456,11 +458,42 @@ function buildBestiary() {
     }
   }
 }
+// The "rows" layout reads at a glance: a section opens with the pulls it holds, drawn as small portraits in kill order,
+// and every enemy is one line with the single thing to do about it. The card behind a row holds the detail.
+function doLine(e) {
+  if (!e.do) return '';
+  return `<span class="do k-${e.doKind}"><i>${esc((D.kinds || {})[e.doKind] || '')}</i>${esc(e.do)}</span>`;
+}
+function buildRows(grid, add) {
+  grid.classList.add('rows');
+  if (D.skullNote) add('gnote top', D.skullNote);
+  const order = (a, b) => ((b.skull || 0) - (a.skull || 0)) || (a.boss - b.boss);
+  for (const g of D.groups) {
+    add('gsec', g.name);
+    if (g.note) add('gnote', g.note);
+    if ((g.pulls || []).length) {
+      const box = document.createElement('div'); box.className = 'pulls';
+      box.innerHTML = g.pulls.map((p) => {
+        const who = p.who.map(([s, n]) => [enemyBy(s), n]).filter((x) => x[0]).sort((a, b) => order(a[0], b[0]));
+        return `<div class="pull"><span>${esc(p.label)}</span><div>` + who.map(([e, n], i) =>
+          `${i ? '<u>›</u>' : ''}<button class="pm${e.boss ? ' boss' : ''}" data-beast="${e.slug}" aria-label="${esc(e.name)}"><img loading="lazy" alt="" src="thumbs/${ASSET}${e.slug}.webp">${n > 1 ? `<b>×${n}</b>` : ''}${e.skull ? `<i>${SKULL.repeat(e.skull)}</i>` : ''}</button>`).join('') + '</div></div>';
+      }).join('');
+      grid.appendChild(box);
+    }
+    const list = g.slugs.map(enemyBy).filter(Boolean);
+    for (const e of list.slice().sort((a, b) => (a.boss - b.boss) || ((b.skull || 0) - (a.skull || 0)))) {
+      const b = document.createElement('button'); b.className = 'row' + (e.boss ? ' boss' : ''); b.dataset.beast = e.slug;
+      b.innerHTML = `<img loading="lazy" alt="" src="thumbs/${ASSET}${e.slug}.webp"><div><div class="rn"><b>${esc(e.name)}</b>${e.boss ? `<em>${esc(e.type)}</em>` : ''}${e.skull ? `<i class="sk" aria-label="${e.skull} skull">${SKULL.repeat(e.skull)}</i>` : ''}</div>${doLine(e) || `<span class="do k-none">${esc(e.plain || '')}</span>`}</div>`;
+      grid.appendChild(b);
+    }
+  }
+}
 async function openBeast(slug) {
   const e = enemyBy(slug); if (!e) return;
   $('#grid').classList.add('hidden'); $('#beast').classList.remove('hidden');
   const card = $('#beastcard');
   let h = `<span class="tag ${e.boss ? 'boss' : ''}">${esc(e.type || (e.boss ? 'Boss' : 'Enemy'))}${e.level ? ' · Level ' + esc(e.level) : ''}</span><h2>${esc(e.name)}</h2>`;
+  if (e.do) h += `<div class="dobox k-${e.doKind}">${doLine(e)}</div>`;
   if (e.skull) h += `<div class="skull"><b>${SKULL.repeat(e.skull)}</b>${esc(e.why || '')}</div>`;
   for (const n of (D.needs || []).filter((x) => x.from === e.slug)) h += `<div class="needline"><img alt="" src="icons/${n.icon}.png"><div><b>Roll need</b>${esc(n.name)}, ${esc(n.slot.toLowerCase())}</div></div>`;
   if (e.packs) h += `<p class="packs">${esc(e.packs)}</p>`;

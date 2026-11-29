@@ -1,0 +1,1043 @@
+{
+ "dungeon": {
+  "name": "Gnomeregan"
+ },
+ "assets": "gno/",
+ "layout": "rows",
+ "enemies": [
+  {
+   "slug": "alarm-a-bomb-2600",
+   "name": "Alarm-a-bomb 2600",
+   "boss": false,
+   "type": "Normal",
+   "level": "20 to 40",
+   "abilities": [],
+   "npc": 7897,
+   "display": 6888,
+   "doKind": "kill",
+   "do": "Kill it before it calls more troggs.",
+   "plain": "The game lists no ability for it.",
+   "packs": "It walks the tunnels with two troggs.",
+   "skull": 3,
+   "why": "It dies first, because an alarm bot calls more enemies."
+  },
+  {
+   "slug": "irradiated-pillager",
+   "name": "Irradiated Pillager",
+   "boss": false,
+   "type": "Elite",
+   "level": "25 to 40",
+   "abilities": [
+    {
+     "name": "Radiation Bolt",
+     "icon": 136133,
+     "line": "is a 3-second cast that can leave a player irradiated.",
+     "spell": 9771
+    },
+    {
+     "name": "Radiation",
+     "icon": 136133,
+     "line": "hurts players near it every 3 seconds.",
+     "spell": 9798
+    },
+    {
+     "name": "Enrage",
+     "icon": 136224,
+     "line": "makes it hit harder and faster.",
+     "spell": 8269
+    }
+   ],
+   "npc": 6329,
+   "display": 976,
+   "doKind": "kick",
+   "do": "Interrupt Radiation Bolt.",
+   "skull": 2,
+   "why": "It dies before the other troggs, because it casts."
+  },
+  {
+   "slug": "caverndeep-reaver",
+   "name": "Caverndeep Reaver",
+   "boss": false,
+   "type": "Elite",
+   "level": "27 to 40",
+   "abilities": [
+    {
+     "name": "Cleave",
+     "icon": 132338,
+     "line": "hits its target and one more player beside them.",
+     "spell": 845
+    },
+    {
+     "name": "Arcing Smash",
+     "icon": 132338,
+     "line": "hits everyone in a cone in front of it.",
+     "spell": 8374
+    }
+   ],
+   "npc": 6211,
+   "display": 10285,
+   "doKind": "face",
+   "do": "Point it away from the group.",
+   "skull": 1,
+   "why": "It dies before the Burrowers, because its swings hit two players."
+  },
+  {
+   "slug": "caverndeep-burrower",
+   "name": "Caverndeep Burrower",
+   "boss": false,
+   "type": "Elite",
+   "level": "25 to 40",
+   "abilities": [
+    {
+     "name": "Sunder Armor",
+     "icon": 132363,
+     "line": "cuts its target's armor, and it stacks five times.",
+     "spell": 7405
+    }
+   ],
+   "npc": 6206,
+   "display": 830,
+   "doKind": "tank",
+   "do": "Expect your armor to drop."
+  },
+  {
+   "slug": "caverndeep-ambusher",
+   "name": "Caverndeep Ambusher",
+   "boss": false,
+   "type": "Normal",
+   "level": "25 to 40",
+   "abilities": [
+    {
+     "name": "Backstab",
+     "icon": 132090,
+     "line": "is a heavy hit that it can only land from behind.",
+     "spell": 2590
+    }
+   ],
+   "npc": 6207,
+   "display": 764,
+   "doKind": "tank",
+   "do": "Keep your back away from it.",
+   "packs": "It walks alone."
+  },
+  {
+   "slug": "chomper",
+   "name": "Chomper",
+   "boss": false,
+   "type": "Elite",
+   "level": "30",
+   "abilities": [],
+   "npc": 6215,
+   "display": 4906,
+   "doKind": "kill",
+   "do": "Kill it before Grubbis.",
+   "plain": "It arrives with Grubbis and only bites."
+  },
+  {
+   "slug": "grubbis",
+   "name": "Grubbis",
+   "boss": true,
+   "type": "Boss",
+   "level": "32",
+   "abilities": [],
+   "npc": 7361,
+   "display": 144378,
+   "doKind": "tank",
+   "do": "Hold him away from Emi.",
+   "plain": "He only swings in melee, and he swings hard.",
+   "packs": "Emi's event sends waves of troggs, and he arrives last with Chomper."
+  },
+  {
+   "slug": "irradiated-horror",
+   "name": "Irradiated Horror",
+   "boss": false,
+   "type": "Elite",
+   "level": "28 to 40",
+   "abilities": [
+    {
+     "name": "Chain Burn",
+     "icon": 136170,
+     "line": "is a 3-second cast that burns a player's mana, hurts them for it and arcs to a second player.",
+     "spell": 8211
+    }
+   ],
+   "npc": 6220,
+   "display": 4907,
+   "doKind": "kick",
+   "do": "Interrupt Chain Burn.",
+   "skull": 1,
+   "why": "It dies first if a second slime walks in, because Chain Burn eats mana."
+  },
+  {
+   "slug": "irradiated-slime",
+   "name": "Irradiated Slime",
+   "boss": false,
+   "type": "Elite",
+   "level": "27 to 40",
+   "abilities": [
+    {
+     "name": "Radiation Cloud",
+     "icon": 136133,
+     "line": "leaves a cloud for 30 seconds that hurts everyone within 8 yards every 3 seconds.",
+     "spell": 10341
+    }
+   ],
+   "npc": 6218,
+   "display": 358,
+   "doKind": "move",
+   "do": "Drag it out of its cloud."
+  },
+  {
+   "slug": "corrosive-lurker",
+   "name": "Corrosive Lurker",
+   "boss": false,
+   "type": "Elite",
+   "level": "28 to 40",
+   "abilities": [
+    {
+     "name": "Corrosive Ooze",
+     "icon": 136119,
+     "line": "lowers its target's physical damage for a minute, and a magic dispel removes it.",
+     "spell": 9459
+    }
+   ],
+   "npc": 6219,
+   "display": 11137,
+   "doKind": "tank",
+   "do": "Its ooze makes you hit softer."
+  },
+  {
+   "slug": "viscous-fallout",
+   "name": "Viscous Fallout",
+   "boss": true,
+   "type": "Boss",
+   "level": "30",
+   "abilities": [],
+   "npc": 7079,
+   "display": 5497,
+   "doKind": "tank",
+   "do": "Clear his path before you pull.",
+   "plain": "His melee is Nature damage, so your armor and your block do nothing against it.",
+   "packs": "He walks the lower floor among the slimes."
+  },
+  {
+   "slug": "mobile-alert-system",
+   "name": "Mobile Alert System",
+   "boss": false,
+   "type": "Normal",
+   "level": "25 to 40",
+   "abilities": [],
+   "npc": 7849,
+   "display": 6888,
+   "doKind": "kill",
+   "do": "Kill it before it calls help.",
+   "plain": "The game lists no ability for it.",
+   "packs": "It walks alone.",
+   "skull": 3,
+   "why": "It dies first, because it calls more enemies."
+  },
+  {
+   "slug": "leprous-technician",
+   "name": "Leprous Technician",
+   "boss": false,
+   "type": "Normal",
+   "level": "29 to 41",
+   "abilities": [
+    {
+     "name": "Tune Up",
+     "icon": 132996,
+     "line": "is a 7-second cast that speeds an ally's attacks by half.",
+     "spell": 10348
+    },
+    {
+     "name": "Supercharge",
+     "icon": 135990,
+     "line": "makes nearby machines hit harder.",
+     "spell": 10732
+    },
+    {
+     "name": "Throw Wrench",
+     "icon": 134520,
+     "line": "hits one player from range.",
+     "spell": 13398
+    }
+   ],
+   "npc": 6222,
+   "display": 6932,
+   "doKind": "kill",
+   "do": "Kill it before the machines.",
+   "skull": 3,
+   "why": "It dies first, because it is not elite and it speeds up every machine."
+  },
+  {
+   "slug": "leprous-machinesmith",
+   "name": "Leprous Machinesmith",
+   "boss": false,
+   "type": "Normal",
+   "level": "29 to 41",
+   "abilities": [
+    {
+     "name": "Tune Up",
+     "icon": 132996,
+     "line": "is a 7-second cast that speeds an ally's attacks by half.",
+     "spell": 10348
+    },
+    {
+     "name": "Supercharge",
+     "icon": 135990,
+     "line": "makes nearby machines hit harder.",
+     "spell": 10732
+    },
+    {
+     "name": "Throw Wrench",
+     "icon": 134520,
+     "line": "hits one player from range.",
+     "spell": 13398
+    }
+   ],
+   "npc": 6224,
+   "display": 6936,
+   "doKind": "kill",
+   "do": "Kill it before the machines.",
+   "skull": 3,
+   "why": "It dies first, because it is not elite and it speeds up every machine."
+  },
+  {
+   "slug": "mechano-flamewalker",
+   "name": "Mechano-Flamewalker",
+   "boss": false,
+   "type": "Elite",
+   "level": "30 to 41",
+   "abilities": [
+    {
+     "name": "Flame Spray",
+     "icon": 135805,
+     "line": "is a short cast that burns everyone in a cone in front of it.",
+     "spell": 10733
+    },
+    {
+     "name": "Fire Nova",
+     "icon": 135824,
+     "line": "burns every player within 10 yards.",
+     "spell": 11970
+    }
+   ],
+   "npc": 6226,
+   "display": 6890,
+   "doKind": "face",
+   "do": "Point its fire away.",
+   "skull": 2,
+   "why": "It dies after the gnomes, because Fire Nova burns the whole group."
+  },
+  {
+   "slug": "mechano-frostwalker",
+   "name": "Mechano-Frostwalker",
+   "boss": false,
+   "type": "Elite",
+   "level": "31 to 41",
+   "abilities": [
+    {
+     "name": "Ice Blast",
+     "icon": 135848,
+     "line": "freezes players within 10 yards for up to 10 seconds, and a magic dispel frees them.",
+     "spell": 11264
+    },
+    {
+     "name": "Hail Storm",
+     "icon": 135846,
+     "line": "slows a player by half.",
+     "spell": 10734
+    }
+   ],
+   "npc": 6227,
+   "display": 6891,
+   "doKind": "move",
+   "do": "Keep the ranged players 10 yards from it.",
+   "skull": 2,
+   "why": "It dies after the gnomes, because Ice Blast freezes the group."
+  },
+  {
+   "slug": "peacekeeper-security-suit",
+   "name": "Peacekeeper Security Suit",
+   "boss": false,
+   "type": "Elite",
+   "level": "30 to 41",
+   "abilities": [
+    {
+     "name": "Pacify",
+     "icon": 132311,
+     "line": "stops its target from attacking for 10 seconds, and a magic dispel ends it.",
+     "spell": 10730
+    },
+    {
+     "name": "Net",
+     "icon": 132149,
+     "line": "holds one player in place for 10 seconds.",
+     "spell": 6533
+    }
+   ],
+   "npc": 6230,
+   "display": 8369,
+   "doKind": "tank",
+   "do": "Ask for a dispel on Pacify.",
+   "packs": "Most of them walk alone.",
+   "skull": 1,
+   "why": "It dies before the plain machines, because Pacify stops your attacks."
+  },
+  {
+   "slug": "leprous-defender",
+   "name": "Leprous Defender",
+   "boss": false,
+   "type": "Elite",
+   "level": "28 to 40",
+   "abilities": [
+    {
+     "name": "Shoot",
+     "icon": 132222,
+     "line": "hits one player from range.",
+     "spell": 6660
+    },
+    {
+     "name": "Multi-Shot",
+     "icon": 132330,
+     "line": "hits its target and the players near them.",
+     "spell": 14443
+    }
+   ],
+   "npc": 6223,
+   "display": 6982,
+   "doKind": "move",
+   "do": "Pull it around a corner.",
+   "skull": 1,
+   "why": "It dies before the Sentry beside it, because it shoots the group."
+  },
+  {
+   "slug": "mechano-tank",
+   "name": "Mechano-Tank",
+   "boss": false,
+   "type": "Elite",
+   "level": "29 to 30",
+   "abilities": [
+    {
+     "name": "Machine Gun",
+     "icon": 132222,
+     "line": "is a short cast that hits one player from range.",
+     "spell": 10346
+    }
+   ],
+   "npc": 6225,
+   "display": 5926,
+   "doKind": "tank",
+   "do": "Walk to it, because it shoots from range.",
+   "packs": "Two Leprous Technicians stand with it."
+  },
+  {
+   "slug": "mechanized-sentry",
+   "name": "Mechanized Sentry",
+   "boss": false,
+   "type": "Elite",
+   "level": "28 to 40",
+   "abilities": [],
+   "npc": 6233,
+   "display": 6978,
+   "doKind": "last",
+   "do": "Hold it while the group kills the rest.",
+   "plain": "It only swings in melee."
+  },
+  {
+   "slug": "leprous-assistant",
+   "name": "Leprous Assistant",
+   "boss": false,
+   "type": "Normal",
+   "level": "28 to 40",
+   "abilities": [],
+   "npc": 7603,
+   "display": 6967,
+   "doKind": "last",
+   "do": "Kill them last, four at a time.",
+   "plain": "Four of them work at each bench, and they only swing in melee."
+  },
+  {
+   "slug": "electrocutioner-6000",
+   "name": "Electrocutioner 6000",
+   "boss": true,
+   "type": "Boss",
+   "level": "32",
+   "abilities": [
+    {
+     "name": "Megavolt",
+     "icon": 136015,
+     "line": "is a 2-second cast that hits everyone in a cone in front of him.",
+     "spell": 11082
+    },
+    {
+     "name": "Chain Bolt",
+     "icon": 136015,
+     "line": "is a 2.5-second cast that arcs through up to three players.",
+     "spell": 11085
+    },
+    {
+     "name": "Shock",
+     "icon": 136115,
+     "line": "hits one player at once.",
+     "spell": 11084
+    }
+   ],
+   "npc": 6235,
+   "display": 6915,
+   "doKind": "face",
+   "do": "Point him away from the group."
+  },
+  {
+   "slug": "crowd-pummeler-9-60",
+   "name": "Crowd Pummeler 9-60",
+   "boss": true,
+   "type": "Boss",
+   "level": "32",
+   "abilities": [
+    {
+     "name": "Crowd Pummel",
+     "icon": 132938,
+     "line": "hits every player within 10 yards and stops their spells for 5 seconds.",
+     "spell": 10887
+    },
+    {
+     "name": "Arcing Smash",
+     "icon": 132338,
+     "line": "hits everyone in a cone in front of it.",
+     "spell": 8374
+    },
+    {
+     "name": "Trample",
+     "icon": 136063,
+     "line": "hits every player near him.",
+     "spell": 5568
+    }
+   ],
+   "npc": 6229,
+   "display": 6774,
+   "doKind": "face",
+   "do": "Put your back to a wall."
+  },
+  {
+   "slug": "dark-iron-agent",
+   "name": "Dark Iron Agent",
+   "boss": false,
+   "type": "Elite",
+   "level": "32 to 41",
+   "abilities": [
+    {
+     "name": "Dark Iron Land Mine",
+     "icon": 136172,
+     "line": "plants a mine that blows up when someone walks near it.",
+     "spell": 11802
+    }
+   ],
+   "npc": 6212,
+   "display": 3456,
+   "doKind": "move",
+   "do": "Drag the fight off its mines.",
+   "packs": "Three stand together, or one or two stand with a machine.",
+   "skull": 3,
+   "why": "It dies first, because it hits hardest and plants mines."
+  },
+  {
+   "slug": "arcane-nullifier-x-21",
+   "name": "Arcane Nullifier X-21",
+   "boss": false,
+   "type": "Elite",
+   "level": "32 to 41",
+   "abilities": [
+    {
+     "name": "Reflection Field",
+     "icon": 132361,
+     "line": "turns spells back on the caster for 5 seconds.",
+     "spell": 10831
+    },
+    {
+     "name": "Mass Nullify",
+     "icon": 135894,
+     "line": "strips your group's debuffs off its allies.",
+     "spell": 10832
+    }
+   ],
+   "npc": 6232,
+   "display": 6889,
+   "doKind": "tank",
+   "do": "Your casters stop while its field is up.",
+   "skull": 2,
+   "why": "It dies after the Agents, because it cleans your debuffs off them."
+  },
+  {
+   "slug": "mechanized-guardian",
+   "name": "Mechanized Guardian",
+   "boss": false,
+   "type": "Elite",
+   "level": "31 to 41",
+   "abilities": [
+    {
+     "name": "Electrified Net",
+     "icon": 132149,
+     "line": "holds one player in place for 10 seconds and shocks them.",
+     "spell": 11820
+    }
+   ],
+   "npc": 6234,
+   "display": 6979,
+   "doKind": "tank",
+   "do": "Its net holds one player.",
+   "skull": 1,
+   "why": "It dies last, because its net holds only one player."
+  },
+  {
+   "slug": "dark-iron-ambassador",
+   "name": "Dark Iron Ambassador",
+   "boss": true,
+   "type": "Rare boss",
+   "level": "33 to 41",
+   "abilities": [
+    {
+     "name": "Fireball",
+     "icon": 135812,
+     "line": "is a 3-second cast that hits one player from up to 40 yards.",
+     "spell": 9053
+    },
+    {
+     "name": "Fire Shield II",
+     "icon": 135817,
+     "line": "burns players near the shielded ally every 3 seconds for a minute, and a magic dispel strips it.",
+     "spell": 184
+    },
+    {
+     "name": "Summon Burning Servant",
+     "icon": 135805,
+     "line": "calls a Burning Servant to fight beside him.",
+     "spell": 10870
+    }
+   ],
+   "npc": 6228,
+   "display": 6669,
+   "doKind": "kick",
+   "do": "Interrupt Fireball.",
+   "packs": "He walks the corridor to the last room with a Dark Iron Agent, and he is not always there."
+  },
+  {
+   "slug": "burning-servant",
+   "name": "Burning Servant",
+   "boss": false,
+   "type": "Summoned",
+   "level": "30 to 41",
+   "abilities": [
+    {
+     "name": "Summon Embers",
+     "icon": 135805,
+     "line": "is a 2-second cast that calls three Embers for a minute.",
+     "spell": 10869
+    }
+   ],
+   "npc": 7738,
+   "display": 2172,
+   "doKind": "tank",
+   "do": "Pick it up when it appears."
+  },
+  {
+   "slug": "mekgineer-thermaplugg",
+   "name": "Mekgineer Thermaplugg",
+   "boss": true,
+   "type": "Boss",
+   "level": "34",
+   "abilities": [
+    {
+     "name": "Knock Away",
+     "icon": 132939,
+     "line": "hits his target and throws them back.",
+     "spell": 10101
+    },
+    {
+     "name": "Knock Away",
+     "icon": 132939,
+     "line": "hits every player within 10 yards and throws them back.",
+     "spell": 11130
+    },
+    {
+     "name": "Activate Bomb",
+     "icon": 136235,
+     "line": "opens one of the six dispensers, and it sends Walking Bombs until a player presses its button.",
+     "spell": 11518
+    }
+   ],
+   "npc": 7800,
+   "display": 6980,
+   "doKind": "tank",
+   "do": "Taunt after each Knock Away.",
+   "packs": "Six bomb dispensers ring his room, and each has a button on its right side."
+  },
+  {
+   "slug": "walking-bomb",
+   "name": "Walking Bomb",
+   "boss": false,
+   "type": "Summoned",
+   "level": "30",
+   "abilities": [],
+   "npc": 7915,
+   "display": 6977,
+   "doKind": "move",
+   "do": "Send a player to the button.",
+   "plain": "A dispenser sends it at the group during the Thermaplugg fight."
+  },
+  {
+   "slug": "blastmaster-emi-shortfuse",
+   "name": "Blastmaster Emi Shortfuse",
+   "boss": false,
+   "type": "Friendly",
+   "level": "27",
+   "abilities": [],
+   "npc": 7998,
+   "display": 7138,
+   "plain": "Her event brings the trogg waves, then Grubbis and Chomper."
+  },
+  {
+   "slug": "kernobee",
+   "name": "Kernobee",
+   "boss": false,
+   "type": "Friendly",
+   "level": "28 to 40",
+   "abilities": [],
+   "npc": 7850,
+   "display": 7132,
+   "plain": "He stands among the troggs and gives the escort quest A Fine Mess."
+  }
+ ],
+ "groups": [
+  {
+   "name": "Trogg tunnels",
+   "note": "Troggs fill the first tunnels, and the Grubbis event is at their far end.",
+   "pulls": [
+    {
+     "label": "Most pulls, one to three in any mix",
+     "who": [
+      [
+       "irradiated-pillager",
+       1
+      ],
+      [
+       "caverndeep-reaver",
+       1
+      ],
+      [
+       "caverndeep-burrower",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "With the alarm bot",
+     "who": [
+      [
+       "alarm-a-bomb-2600",
+       1
+      ],
+      [
+       "irradiated-pillager",
+       1
+      ],
+      [
+       "caverndeep-burrower",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "Alone, on a walk",
+     "who": [
+      [
+       "caverndeep-ambusher",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "The event's end",
+     "who": [
+      [
+       "chomper",
+       1
+      ],
+      [
+       "grubbis",
+       1
+      ]
+     ]
+    }
+   ],
+   "slugs": [
+    "alarm-a-bomb-2600",
+    "irradiated-pillager",
+    "caverndeep-reaver",
+    "caverndeep-burrower",
+    "caverndeep-ambusher",
+    "chomper",
+    "grubbis"
+   ]
+  },
+  {
+   "name": "Hall of Gears",
+   "note": "Slimes stand and walk one at a time on the lower floor.",
+   "pulls": [
+    {
+     "label": "One at a time",
+     "who": [
+      [
+       "irradiated-horror",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "The boss walks among them",
+     "who": [
+      [
+       "viscous-fallout",
+       1
+      ]
+     ]
+    }
+   ],
+   "slugs": [
+    "irradiated-horror",
+    "irradiated-slime",
+    "corrosive-lurker",
+    "viscous-fallout"
+   ]
+  },
+  {
+   "name": "Leper workshops",
+   "note": "Gnomes work at benches beside their machines. Bleeds do nothing to a machine.",
+   "pulls": [
+    {
+     "label": "A bench",
+     "who": [
+      [
+       "leprous-technician",
+       1
+      ],
+      [
+       "mechanized-sentry",
+       1
+      ],
+      [
+       "leprous-assistant",
+       4
+      ]
+     ]
+    },
+    {
+     "label": "A big bench",
+     "who": [
+      [
+       "leprous-machinesmith",
+       2
+      ],
+      [
+       "mechano-flamewalker",
+       1
+      ],
+      [
+       "mechanized-sentry",
+       1
+      ],
+      [
+       "leprous-assistant",
+       4
+      ]
+     ]
+    },
+    {
+     "label": "A tank and its crew",
+     "who": [
+      [
+       "leprous-technician",
+       2
+      ],
+      [
+       "mechano-tank",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "A smith and a walker",
+     "who": [
+      [
+       "leprous-machinesmith",
+       1
+      ],
+      [
+       "mechano-frostwalker",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "A guard post",
+     "who": [
+      [
+       "leprous-defender",
+       1
+      ],
+      [
+       "mechanized-sentry",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "Alone, on a walk",
+     "who": [
+      [
+       "mobile-alert-system",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "Alone, on a walk",
+     "who": [
+      [
+       "peacekeeper-security-suit",
+       1
+      ]
+     ]
+    }
+   ],
+   "slugs": [
+    "mobile-alert-system",
+    "leprous-technician",
+    "leprous-machinesmith",
+    "mechano-flamewalker",
+    "mechano-frostwalker",
+    "peacekeeper-security-suit",
+    "leprous-defender",
+    "mechano-tank",
+    "mechanized-sentry",
+    "leprous-assistant",
+    "electrocutioner-6000",
+    "crowd-pummeler-9-60"
+   ]
+  },
+  {
+   "name": "Dark Iron halls",
+   "note": "Dark Iron dwarves and their machines hold the way to Thermaplugg.",
+   "pulls": [
+    {
+     "label": "Three Agents",
+     "who": [
+      [
+       "dark-iron-agent",
+       3
+      ]
+     ]
+    },
+    {
+     "label": "Agents and a machine",
+     "who": [
+      [
+       "dark-iron-agent",
+       2
+      ],
+      [
+       "arcane-nullifier-x-21",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "Two machines and an Agent",
+     "who": [
+      [
+       "dark-iron-agent",
+       1
+      ],
+      [
+       "arcane-nullifier-x-21",
+       1
+      ],
+      [
+       "mechanized-guardian",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "One room near the end",
+     "who": [
+      [
+       "leprous-machinesmith",
+       5
+      ],
+      [
+       "arcane-nullifier-x-21",
+       1
+      ],
+      [
+       "mechanized-guardian",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "The rare boss, on a walk",
+     "who": [
+      [
+       "dark-iron-ambassador",
+       1
+      ],
+      [
+       "dark-iron-agent",
+       1
+      ]
+     ]
+    }
+   ],
+   "slugs": [
+    "dark-iron-agent",
+    "arcane-nullifier-x-21",
+    "mechanized-guardian",
+    "dark-iron-ambassador",
+    "burning-servant",
+    "mekgineer-thermaplugg",
+    "walking-bomb"
+   ]
+  },
+  {
+   "name": "Friends",
+   "slugs": [
+    "blastmaster-emi-shortfuse",
+    "kernobee"
+   ],
+   "pulls": []
+  }
+ ],
+ "needs": [
+  {
+   "item": 9625,
+   "name": "Dual Reinforced Leggings",
+   "icon": 134583,
+   "slot": "Legs",
+   "from": "mekgineer-thermaplugg",
+   "where": "pick it as the reward of The Grand Betrayal",
+   "odds": "Sure"
+  }
+ ],
+ "needTitle": "Roll need",
+ "needNote": "No drop in here beats what you wear, so roll greed on all of it. One quest reward is better than your legs.",
+ "kinds": {
+  "kill": "Kill first",
+  "kick": "Interrupt",
+  "face": "Face away",
+  "move": "Move",
+  "tank": "Tank",
+  "last": "Last"
+ },
+ "skullNote": "Skulls are the kill order inside a pull. More skulls die first."
+}

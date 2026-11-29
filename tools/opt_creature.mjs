@@ -27,6 +27,23 @@ const keep = new Set([
   pick(/^(Attack1H|AttackUnarmed|Attack2H|Attack2HL|AttackFist1H)\b/) || pick(/^Attack/),
   pick(/^SpellCast(Directed|Omni)?\b/) || pick(/^Spell/),
 ].filter(Boolean));
+// --restfrom=CLIP: wow.export writes a bone's constant turn into one clip only (the trogg's bone_Main sits in Walk), so
+// every other clip plays with the body tipped over. Copy each one-key track of CLIP that the kept clips lack into the
+// bone's rest pose.
+const baked = [];
+for (const from of flag('restfrom')) {
+  const src = anims.find((a) => a.getName().startsWith(from));
+  if (!src) continue;
+  const has = new Set();
+  for (const a of keep) for (const c of a.listChannels()) if (c.getTargetNode()) has.add(c.getTargetNode().getName() + '|' + c.getTargetPath());
+  for (const c of src.listChannels()) {
+    const n = c.getTargetNode(), o = c.getSampler().getOutput(), p = c.getTargetPath();
+    if (!n || o.getCount() !== 1 || has.has(n.getName() + '|' + p)) continue;
+    const v = o.getElement(0, []);
+    if (p === 'rotation') n.setRotation(v); else if (p === 'translation') n.setTranslation(v); else if (p === 'scale') n.setScale(v); else continue;
+    baked.push(n.getName() + '.' + p);
+  }
+}
 for (const a of anims) if (!keep.has(a)) {
   for (const s of a.listSamplers()) { const i = s.getInput(), o = s.getOutput(); s.dispose(); }
   for (const c of a.listChannels()) c.dispose();
@@ -50,4 +67,4 @@ await doc.transform(
   meshopt({ encoder: MeshoptEncoder, level: 'medium' }),
 );
 await io.write(out, doc);
-console.log(JSON.stringify({ out, clips: names, dropped, cut }));
+console.log(JSON.stringify({ out, clips: names, dropped, cut, baked }));
