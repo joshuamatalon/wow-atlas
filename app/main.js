@@ -495,7 +495,7 @@ async function openBeast(slug) {
   let h = `<span class="tag ${e.boss ? 'boss' : ''}">${esc(e.type || (e.boss ? 'Boss' : 'Enemy'))}${e.level ? ' · Level ' + esc(e.level) : ''}</span><h2>${esc(e.name)}</h2>`;
   if (e.do) h += `<div class="dobox k-${e.doKind}">${doLine(e)}</div>`;
   if (e.skull) h += `<div class="skull"><b>${SKULL.repeat(e.skull)}</b>${esc(e.why || '')}</div>`;
-  for (const n of (D.needs || []).filter((x) => x.from === e.slug)) h += `<div class="needline"><img alt="" src="icons/${n.icon}.png"><div><b>Roll need</b>${esc(n.name)}, ${esc(n.slot.toLowerCase())}</div></div>`;
+  for (const n of (D.needs || []).filter((x) => x.from === e.slug)) h += `<div class="needline"><img alt="" src="icons/${n.icon}.png"><div><b>${esc(n.label || 'Roll need')}</b>${esc(n.name)}, ${esc(n.slot.toLowerCase())}</div></div>`;
   if (e.packs) h += `<p class="packs">${esc(e.packs)}</p>`;
   if (e.where) h += `<p><b>Where:</b> ${esc(e.where)}</p>`;
   if (e.tank) h += `<div class="role">You, the tank</div><p>${esc(e.tank)}</p>`;

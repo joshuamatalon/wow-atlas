@@ -196,11 +196,11 @@ for g in GROUPS:
 # ForeverDB file of 2026-11-28. No drop beats a worn piece. One quest reward does. Points are in work/gno/ledger.md.
 NEEDS = [
     {"item": 9625, "name": "Dual Reinforced Leggings", "icon": 134583, "slot": "Legs", "from": "mekgineer-thermaplugg",
-     "where": "pick it as the reward of The Grand Betrayal", "odds": "Sure"},
+     "where": "pick it as the reward of The Grand Betrayal", "odds": "Sure", "label": "Quest reward"},
 ]
 
 data = {"dungeon": {"name": "Gnomeregan"}, "assets": "gno/", "layout": "rows", "enemies": E, "groups": GROUPS, "needs": NEEDS,
-        "needTitle": "Roll need",
+        "needTitle": "Gear for you",
         "needNote": "No drop in here beats what you wear, so roll greed on all of it. One quest reward is better than your legs.",
         "kinds": KINDS,
         "skullNote": "Skulls are the kill order inside a pull. More skulls die first."}
