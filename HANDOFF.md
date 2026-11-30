@@ -215,7 +215,7 @@ layout. He asked for these two wings only. `work/sm/ledger.md` names the source 
 - 21 creatures (7 plain models, 14 dressed), four sections (two for each wing), seven skull marks, two need rows.
 - The roster is a hand pick from Wowhead Forever zone 796, because the zone list holds all four wings. The wings are
   split by position in the Classic spawn table (map 189); the bounds are in the ledger.
-- `tools/opt_sm.txt` drops the wraith's flare quad and alpha-tests its skin (Unfettered Spirit, Illusionary Phantasm).
+- `tools/opt_sm.txt` drops the wraith flare quad (Unfettered Spirit, Illusionary Phantasm). Do not alpha-test `ghostskin`: it erased the body.
 - The title is "Scarlet Monastery". A longer title wrapped to four lines on a phone and covered the need list.
 
 Rebuild: fetch the zone page with `pw_get.py`, `wh_listview.py`, write `roster_npcs.json`, then `wh_npcs.py`,
