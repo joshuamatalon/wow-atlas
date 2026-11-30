@@ -28,5 +28,10 @@
   "d": "gnomeregan",
   "name": "Gnomeregan",
   "short": "Gnomer"
+ },
+ {
+  "d": "scarlet",
+  "name": "Scarlet Monastery",
+  "short": "SM"
  }
 ]

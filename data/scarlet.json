@@ -1,0 +1,855 @@
+{
+ "dungeon": {
+  "name": "Scarlet Monastery"
+ },
+ "assets": "sm/",
+ "layout": "rows",
+ "enemies": [
+  {
+   "slug": "scarlet-sentry",
+   "name": "Scarlet Sentry",
+   "boss": false,
+   "type": "Elite",
+   "level": "30 to 31",
+   "abilities": [],
+   "npc": 4283,
+   "display": 2520,
+   "doKind": "tank",
+   "do": "Pull the two at the door one at a time.",
+   "plain": "It only swings in melee."
+  },
+  {
+   "slug": "scarlet-scryer",
+   "name": "Scarlet Scryer",
+   "boss": false,
+   "type": "Elite",
+   "level": "30 to 31",
+   "abilities": [
+    {
+     "name": "Sleep",
+     "icon": 136090,
+     "line": "is a short cast that puts a player to sleep until damage wakes them.",
+     "spell": 1090
+    },
+    {
+     "name": "Shadow Bolt",
+     "icon": 136197,
+     "line": "is a 3-second cast that hits one player.",
+     "spell": 9613
+    }
+   ],
+   "npc": 4293,
+   "display": 2518,
+   "doKind": "kick",
+   "do": "Interrupt Sleep and Shadow Bolt.",
+   "packs": "One stands in each cell with Torturers.",
+   "skull": 2,
+   "why": "It dies first, because Sleep takes a player out of the fight."
+  },
+  {
+   "slug": "scarlet-torturer",
+   "name": "Scarlet Torturer",
+   "boss": false,
+   "type": "Elite",
+   "level": "30 to 31",
+   "abilities": [
+    {
+     "name": "Immolate",
+     "icon": 135817,
+     "line": "burns its target for 21 seconds, and a magic dispel removes it.",
+     "spell": 9275
+    }
+   ],
+   "npc": 4306,
+   "display": 2607,
+   "doKind": "last",
+   "do": "Hold them while the Scryer dies.",
+   "packs": "Two to four stand in each cell."
+  },
+  {
+   "slug": "interrogator-vishas",
+   "name": "Interrogator Vishas",
+   "boss": true,
+   "type": "Boss",
+   "level": "32",
+   "abilities": [
+    {
+     "name": "Shadow Word: Pain",
+     "icon": 136207,
+     "line": "hurts its target every 3 seconds for 18 seconds, and a magic dispel removes it.",
+     "spell": 2767
+    },
+    {
+     "name": "Immolate",
+     "icon": 135817,
+     "line": "burns his target for 21 seconds, and a magic dispel removes it.",
+     "spell": 9034
+    }
+   ],
+   "npc": 3983,
+   "display": 2044,
+   "doKind": "tank",
+   "do": "Clear the cells around him first.",
+   "packs": "A Scryer and a Torturer stand with him, and they die before he does."
+  },
+  {
+   "slug": "anguished-dead",
+   "name": "Anguished Dead",
+   "boss": false,
+   "type": "Elite",
+   "level": "31 to 33",
+   "abilities": [
+    {
+     "name": "Veil of Shadow",
+     "icon": 136160,
+     "line": "is a short cast, and the curse cuts a player's healing by three quarters.",
+     "spell": 7068
+    }
+   ],
+   "npc": 6426,
+   "display": 10255,
+   "doKind": "kick",
+   "do": "Interrupt Veil of Shadow.",
+   "packs": "It stands alone, or with spirits in the crypt.",
+   "skull": 2,
+   "why": "It dies before the spirits, because its curse cuts the healing you get."
+  },
+  {
+   "slug": "haunting-phantasm",
+   "name": "Haunting Phantasm",
+   "boss": false,
+   "type": "Elite",
+   "level": "32 to 33",
+   "abilities": [
+    {
+     "name": "Summon Illusionary Phantasm",
+     "icon": 135824,
+     "line": "is a 2-second cast that calls a copy of itself for a minute.",
+     "spell": 8986
+    }
+   ],
+   "npc": 6427,
+   "display": 4629,
+   "doKind": "kick",
+   "do": "Interrupt its summon.",
+   "packs": "It floats alone or beside a rare.",
+   "skull": 1,
+   "why": "It dies before a rare beside it, because it keeps calling copies."
+  },
+  {
+   "slug": "illusionary-phantasm",
+   "name": "Illusionary Phantasm",
+   "boss": false,
+   "type": "Summoned",
+   "level": "32 to 33",
+   "abilities": [],
+   "npc": 6493,
+   "display": 146,
+   "doKind": "kill",
+   "do": "One hit kills a copy.",
+   "plain": "A Haunting Phantasm calls it, and it only swings in melee."
+  },
+  {
+   "slug": "unfettered-spirit",
+   "name": "Unfettered Spirit",
+   "boss": false,
+   "type": "Normal",
+   "level": "31 to 32",
+   "abilities": [],
+   "npc": 4308,
+   "display": 5430,
+   "doKind": "last",
+   "do": "Gather the three and cleave them.",
+   "plain": "They come in threes, and they only swing in melee."
+  },
+  {
+   "slug": "ironspine",
+   "name": "Ironspine",
+   "boss": true,
+   "type": "Rare boss",
+   "level": "33",
+   "abilities": [
+    {
+     "name": "Poison Cloud",
+     "icon": 136077,
+     "line": "hurts players within 8 yards every 5 seconds.",
+     "spell": 3815
+    },
+    {
+     "name": "Curse of Weakness",
+     "icon": 136138,
+     "line": "lowers the physical damage of players within 30 yards for 2 minutes. It is a curse.",
+     "spell": 21007
+    }
+   ],
+   "npc": 6489,
+   "display": 5231,
+   "doKind": "move",
+   "do": "Hold him away from the group.",
+   "packs": "He is not always there. One of three rares can stand among the graves."
+  },
+  {
+   "slug": "azshir-the-sleepless",
+   "name": "Azshir the Sleepless",
+   "boss": true,
+   "type": "Rare boss",
+   "level": "33",
+   "abilities": [
+    {
+     "name": "Terrify",
+     "icon": 132270,
+     "line": "makes one player run in fear for 4 seconds.",
+     "spell": 7399
+    },
+    {
+     "name": "Soul Siphon",
+     "icon": 136169,
+     "line": "drains his target and the player nearest to them for 12 seconds and heals him.",
+     "spell": 9373
+    },
+    {
+     "name": "Call of the Grave",
+     "icon": 136130,
+     "line": "is a 2-second cast, and the curse hits its target a minute later.",
+     "spell": 5137
+    }
+   ],
+   "npc": 6490,
+   "display": 5534,
+   "doKind": "tank",
+   "do": "Clear the graves near him before you pull.",
+   "packs": "He is not always there. One of three rares can stand among the graves."
+  },
+  {
+   "slug": "fallen-champion",
+   "name": "Fallen Champion",
+   "boss": true,
+   "type": "Rare boss",
+   "level": "33",
+   "abilities": [
+    {
+     "name": "Cleave",
+     "icon": 132338,
+     "line": "hits his target and the player nearest to them.",
+     "spell": 15496
+    }
+   ],
+   "npc": 6488,
+   "display": 5230,
+   "doKind": "face",
+   "do": "Point him away from the group.",
+   "packs": "He is not always there. One of three rares can stand among the graves."
+  },
+  {
+   "slug": "bloodmage-thalnos",
+   "name": "Bloodmage Thalnos",
+   "boss": true,
+   "type": "Boss",
+   "level": "34",
+   "abilities": [
+    {
+     "name": "Shadow Bolt",
+     "icon": 136197,
+     "line": "is a 3-second cast that hits one player.",
+     "spell": 9613
+    },
+    {
+     "name": "Flame Spike",
+     "icon": 135826,
+     "line": "is a 3-second cast that sets a patch of ground on fire for 9 seconds.",
+     "spell": 8814
+    },
+    {
+     "name": "Fire Nova",
+     "icon": 135824,
+     "line": "burns every player within 10 yards of him.",
+     "spell": 12470
+    },
+    {
+     "name": "Flame Shock",
+     "icon": 135813,
+     "line": "burns his target at once and for 12 seconds more.",
+     "spell": 8053
+    }
+   ],
+   "npc": 4543,
+   "display": 11396,
+   "doKind": "kick",
+   "do": "Interrupt Shadow Bolt.",
+   "packs": "He stands alone at the bottom of the crypt."
+  },
+  {
+   "slug": "scarlet-adept",
+   "name": "Scarlet Adept",
+   "boss": false,
+   "type": "Elite",
+   "level": "33 to 34",
+   "abilities": [
+    {
+     "name": "Heal",
+     "icon": 135916,
+     "line": "is a 3-second cast that heals an ally.",
+     "spell": 6063
+    },
+    {
+     "name": "Holy Smite",
+     "icon": 135924,
+     "line": "is a 2.5-second cast that hits one player from up to 40 yards.",
+     "spell": 9734
+    }
+   ],
+   "npc": 4296,
+   "display": 5726,
+   "doKind": "kick",
+   "do": "Interrupt Heal.",
+   "skull": 3,
+   "why": "It dies first, because it heals the others."
+  },
+  {
+   "slug": "scarlet-beastmaster",
+   "name": "Scarlet Beastmaster",
+   "boss": false,
+   "type": "Elite",
+   "level": "34 to 35",
+   "abilities": [
+    {
+     "name": "Shoot",
+     "icon": 132222,
+     "line": "hits one player from range.",
+     "spell": 6660
+    },
+    {
+     "name": "Exploding Shot",
+     "icon": 135808,
+     "line": "is a 1-second cast that burns its target and the players beside them.",
+     "spell": 7896
+    }
+   ],
+   "npc": 4288,
+   "display": 2497,
+   "doKind": "move",
+   "do": "Pull it around a corner.",
+   "packs": "A Tracking Hound stands beside each one.",
+   "skull": 1,
+   "why": "It dies before its hound, because Exploding Shot burns the group."
+  },
+  {
+   "slug": "scarlet-gallant",
+   "name": "Scarlet Gallant",
+   "boss": false,
+   "type": "Elite",
+   "level": "33 to 34",
+   "abilities": [
+    {
+     "name": "Hammer of Justice",
+     "icon": 135963,
+     "line": "stuns its target for 5 seconds, and a magic dispel ends it.",
+     "spell": 5589
+    },
+    {
+     "name": "Crusader Strike",
+     "icon": 135924,
+     "line": "makes its target take more Holy damage, and it stacks five times.",
+     "spell": 14517
+    }
+   ],
+   "npc": 4287,
+   "display": 2463,
+   "doKind": "tank",
+   "do": "Expect a 5-second stun.",
+   "packs": "They stand alone or in pairs, and an Adept joins some."
+  },
+  {
+   "slug": "scarlet-tracking-hound",
+   "name": "Scarlet Tracking Hound",
+   "boss": false,
+   "type": "Elite",
+   "level": "33 to 34",
+   "abilities": [],
+   "npc": 4304,
+   "display": 2709,
+   "doKind": "last",
+   "do": "Kill it after its handler.",
+   "plain": "It only bites."
+  },
+  {
+   "slug": "houndmaster-loksey",
+   "name": "Houndmaster Loksey",
+   "boss": true,
+   "type": "Boss",
+   "level": "34",
+   "abilities": [
+    {
+     "name": "Bloodlust",
+     "icon": 136012,
+     "line": "speeds an ally's attacks by 30 percent for 30 seconds, and a magic dispel strips it.",
+     "spell": 6742
+    },
+    {
+     "name": "Battle Shout",
+     "icon": 132333,
+     "line": "makes him and his hounds hit harder.",
+     "spell": 6192
+    }
+   ],
+   "npc": 3974,
+   "display": 2040,
+   "doKind": "tank",
+   "do": "Hold all four, and kill the hounds first.",
+   "packs": "Three Tracking Hounds stand with him in his courtyard."
+  },
+  {
+   "slug": "scarlet-chaplain",
+   "name": "Scarlet Chaplain",
+   "boss": false,
+   "type": "Elite",
+   "level": "34 to 36",
+   "abilities": [
+    {
+     "name": "Power Word: Shield",
+     "icon": 135940,
+     "line": "puts a shield on an ally for 30 seconds, and a magic dispel strips it.",
+     "spell": 6066
+    },
+    {
+     "name": "Renew",
+     "icon": 135953,
+     "line": "is a 2-second cast that heals an ally for 20 seconds.",
+     "spell": 8362
+    }
+   ],
+   "npc": 4299,
+   "display": 2501,
+   "doKind": "kill",
+   "do": "Kill it before it shields the rest.",
+   "skull": 3,
+   "why": "It dies first, because it shields and heals the others."
+  },
+  {
+   "slug": "scarlet-diviner",
+   "name": "Scarlet Diviner",
+   "boss": false,
+   "type": "Elite",
+   "level": "34 to 35",
+   "abilities": [
+    {
+     "name": "Mana Burn",
+     "icon": 136170,
+     "line": "is a 3-second cast that burns a player's mana and hurts them for it.",
+     "spell": 8131
+    },
+    {
+     "name": "Fireball",
+     "icon": 135812,
+     "line": "is a 3-second cast that hits one player from up to 40 yards.",
+     "spell": 9053
+    }
+   ],
+   "npc": 4291,
+   "display": 2507,
+   "doKind": "kick",
+   "do": "Interrupt Mana Burn and Fireball.",
+   "skull": 2,
+   "why": "It dies before the Monks, because Mana Burn empties your healer."
+  },
+  {
+   "slug": "scarlet-monk",
+   "name": "Scarlet Monk",
+   "boss": false,
+   "type": "Elite",
+   "level": "35 to 36",
+   "abilities": [
+    {
+     "name": "Kick",
+     "icon": 132219,
+     "line": "stops a player's spell and locks it out for 6 seconds.",
+     "spell": 11978
+    },
+    {
+     "name": "Thrash",
+     "icon": 132152,
+     "line": "gives it two extra swings.",
+     "spell": 3391
+    }
+   ],
+   "npc": 4540,
+   "display": 2603,
+   "doKind": "last",
+   "do": "Hold them while the casters die."
+  },
+  {
+   "slug": "arcanist-doan",
+   "name": "Arcanist Doan",
+   "boss": true,
+   "type": "Boss",
+   "level": "37",
+   "abilities": [
+    {
+     "name": "Detonation",
+     "icon": 135826,
+     "line": "is a 5-second cast that hits every player in sight within 30 yards.",
+     "spell": 9435
+    },
+    {
+     "name": "Arcane Bubble",
+     "icon": 135896,
+     "line": "makes him immune to everything for 8 seconds while he casts Detonation.",
+     "spell": 9438
+    },
+    {
+     "name": "Arcane Explosion",
+     "icon": 136116,
+     "line": "hits every player within 10 yards of him.",
+     "spell": 9433
+    },
+    {
+     "name": "Silence",
+     "icon": 135975,
+     "line": "is a 1.5-second cast that stops nearby players from casting for 10 seconds.",
+     "spell": 8988
+    },
+    {
+     "name": "Polymorph",
+     "icon": 136071,
+     "line": "is a 1.5-second cast that turns one player into a sheep for up to 20 seconds.",
+     "spell": 13323
+    }
+   ],
+   "npc": 6487,
+   "display": 5266,
+   "doKind": "move",
+   "do": "Leave his room when he casts Detonation.",
+   "packs": "He walks his round room alone, and the book for Past Due is on his body."
+  }
+ ],
+ "groups": [
+  {
+   "name": "Graveyard: the cells",
+   "note": "Scarlet humans run when they are nearly dead, so finish each one before it reaches the next cell.",
+   "pulls": [
+    {
+     "label": "The door, one at a time",
+     "who": [
+      [
+       "scarlet-sentry",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "A cell",
+     "who": [
+      [
+       "scarlet-scryer",
+       1
+      ],
+      [
+       "scarlet-torturer",
+       2
+      ]
+     ]
+    },
+    {
+     "label": "The big cell",
+     "who": [
+      [
+       "scarlet-scryer",
+       1
+      ],
+      [
+       "scarlet-torturer",
+       4
+      ]
+     ]
+    },
+    {
+     "label": "The boss's cell",
+     "who": [
+      [
+       "scarlet-scryer",
+       1
+      ],
+      [
+       "scarlet-torturer",
+       1
+      ],
+      [
+       "interrogator-vishas",
+       1
+      ]
+     ]
+    }
+   ],
+   "slugs": [
+    "scarlet-scryer",
+    "scarlet-torturer",
+    "scarlet-sentry",
+    "interrogator-vishas"
+   ]
+  },
+  {
+   "name": "Graveyard: the graves and the crypt",
+   "note": "The dead stand apart among the graves and in mixed packs inside the crypt.",
+   "pulls": [
+    {
+     "label": "Three spirits",
+     "who": [
+      [
+       "unfettered-spirit",
+       3
+      ]
+     ]
+    },
+    {
+     "label": "Alone",
+     "who": [
+      [
+       "anguished-dead",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "Alone",
+     "who": [
+      [
+       "haunting-phantasm",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "In the crypt",
+     "who": [
+      [
+       "anguished-dead",
+       1
+      ],
+      [
+       "unfettered-spirit",
+       3
+      ]
+     ]
+    },
+    {
+     "label": "A rare and its company",
+     "who": [
+      [
+       "haunting-phantasm",
+       1
+      ],
+      [
+       "ironspine",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "The bottom of the crypt",
+     "who": [
+      [
+       "bloodmage-thalnos",
+       1
+      ]
+     ]
+    }
+   ],
+   "slugs": [
+    "anguished-dead",
+    "haunting-phantasm",
+    "illusionary-phantasm",
+    "unfettered-spirit",
+    "ironspine",
+    "azshir-the-sleepless",
+    "fallen-champion",
+    "bloodmage-thalnos"
+   ]
+  },
+  {
+   "name": "Library: the hound halls",
+   "note": "Gallants and handlers hold the first halls, and Loksey's courtyard opens off them.",
+   "pulls": [
+    {
+     "label": "One or two Gallants",
+     "who": [
+      [
+       "scarlet-gallant",
+       2
+      ]
+     ]
+    },
+    {
+     "label": "Gallants with a healer",
+     "who": [
+      [
+       "scarlet-adept",
+       1
+      ],
+      [
+       "scarlet-gallant",
+       2
+      ]
+     ]
+    },
+    {
+     "label": "A handler and a hound",
+     "who": [
+      [
+       "scarlet-beastmaster",
+       1
+      ],
+      [
+       "scarlet-tracking-hound",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "The first hall, if the walkers join",
+     "who": [
+      [
+       "scarlet-adept",
+       2
+      ],
+      [
+       "scarlet-beastmaster",
+       1
+      ],
+      [
+       "scarlet-gallant",
+       1
+      ],
+      [
+       "scarlet-tracking-hound",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "Loksey's courtyard",
+     "who": [
+      [
+       "scarlet-tracking-hound",
+       3
+      ],
+      [
+       "houndmaster-loksey",
+       1
+      ]
+     ]
+    }
+   ],
+   "slugs": [
+    "scarlet-adept",
+    "scarlet-beastmaster",
+    "scarlet-gallant",
+    "scarlet-tracking-hound",
+    "houndmaster-loksey"
+   ]
+  },
+  {
+   "name": "Library: the book halls",
+   "note": "Mythology of the Titans lies on the floor to your left in one of the two rooms with benches.",
+   "pulls": [
+    {
+     "label": "A caster and two Monks",
+     "who": [
+      [
+       "scarlet-diviner",
+       1
+      ],
+      [
+       "scarlet-monk",
+       2
+      ]
+     ]
+    },
+    {
+     "label": "One of each",
+     "who": [
+      [
+       "scarlet-chaplain",
+       1
+      ],
+      [
+       "scarlet-diviner",
+       1
+      ],
+      [
+       "scarlet-monk",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "Two healers",
+     "who": [
+      [
+       "scarlet-chaplain",
+       2
+      ],
+      [
+       "scarlet-monk",
+       1
+      ]
+     ]
+    },
+    {
+     "label": "Two casters",
+     "who": [
+      [
+       "scarlet-diviner",
+       2
+      ]
+     ]
+    },
+    {
+     "label": "The round room",
+     "who": [
+      [
+       "arcanist-doan",
+       1
+      ]
+     ]
+    }
+   ],
+   "slugs": [
+    "scarlet-chaplain",
+    "scarlet-diviner",
+    "scarlet-monk",
+    "arcanist-doan"
+   ]
+  }
+ ],
+ "needs": [
+  {
+   "item": 7688,
+   "name": "Ironspine's Ribcage",
+   "icon": 132750,
+   "slot": "Chest",
+   "from": "ironspine",
+   "where": "Ironspine, a Graveyard rare who is not always there",
+   "odds": "Rare"
+  },
+  {
+   "item": 3456,
+   "name": "Dog Whistle",
+   "icon": 132161,
+   "slot": "Trinket",
+   "from": "houndmaster-loksey",
+   "where": "Houndmaster Loksey, and it calls a hound to fight for you for 3 minutes",
+   "odds": "5 of 12"
+  }
+ ],
+ "needTitle": "Roll need",
+ "needNote": "Your second trinket slot is empty, so the whistle costs you nothing. No other drop in these two wings beats what you wear.",
+ "kinds": {
+  "kill": "Kill first",
+  "kick": "Interrupt",
+  "face": "Face away",
+  "move": "Move",
+  "tank": "Tank",
+  "last": "Last"
+ },
+ "skullNote": "Skulls are the kill order inside a pull. More skulls die first."
+}
