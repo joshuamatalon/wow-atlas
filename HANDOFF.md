@@ -207,3 +207,24 @@ These items stay open for Gnomeregan.
 - Ember has a model and no card. The Dark Iron Land Mine has neither.
 - Dalaran, Shadowfang and Blackfathom still use the tile layout. He ran Dalaran on 2026-11-28, so Scribe now holds
   its real packs, and that correction is owed.
+
+## Scarlet Monastery, Graveyard and Library (2026-11-29)
+Live at https://joshuamatalon.github.io/wow-atlas/?d=scarlet, built in `work/sm` with assets in `sm/`, in the rows
+layout. He asked for these two wings only. `work/sm/ledger.md` names the source of every fact.
+
+- 21 creatures (7 plain models, 14 dressed), four sections (two for each wing), seven skull marks, two need rows.
+- The roster is a hand pick from Wowhead Forever zone 796, because the zone list holds all four wings. The wings are
+  split by position in the Classic spawn table (map 189); the bounds are in the ledger.
+- `tools/opt_sm.txt` drops the wraith's flare quad and alpha-tests its skin (Unfettered Spirit, Illusionary Phantasm).
+- The title is "Scarlet Monastery". A longer title wrapped to four lines on a phone and covered the need list.
+
+Rebuild: fetch the zone page with `pw_get.py`, `wh_listview.py`, write `roster_npcs.json`, then `wh_npcs.py`,
+`wh_abilities.py`, `creature_jobs.py sm`, `sh tools/export_all.sh sm`, `sh tools/opt_all.sh sm`,
+`python -I tools/make_scarlet.py`, then build, thumbs, compare, check and publish.
+
+These items stay open for Scarlet Monastery.
+- Pulls are Classic positions, not seen in Forever. After his first run read Scribe `fights` and correct `GROUPS`.
+- Every skull is judgement. How often a Graveyard rare is up is not known.
+- The Armory and the Cathedral have no cards. To add them, extend the roster and add sections to `make_scarlet.py`.
+- The spirits draw solid where the game draws them see-through. The Haunting Phantasm lacks its smoke.
+- No creature holds a weapon, as in every dungeon here.
